@@ -22,6 +22,8 @@ dependencies {
         intellijIdea(properties("platformVersion"))
         // com.intellij.dev.psiViewer.* (PSI Viewer extension API)
         bundledPlugin("com.intellij.dev")
+        // com.intellij.ide.highlighter.XmlFileType moved to the XML plugin's intellij.xml.psi.impl module in 2026.3
+        bundledPlugin("com.intellij.xml")
     }
 
     compileOnly(project(":"))
