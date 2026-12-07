@@ -21,6 +21,8 @@ import com.intellij.openapi.application.PathManager;
 import com.intellij.openapi.application.WriteAction;
 import com.intellij.openapi.command.WriteCommandAction;
 import com.intellij.openapi.module.Module;
+import com.intellij.openapi.projectRoots.JavaSdk;
+import com.intellij.openapi.projectRoots.Sdk;
 import com.intellij.openapi.roots.ModuleRootModificationUtil;
 import com.intellij.openapi.util.Computable;
 import com.intellij.openapi.util.io.FileUtil;
@@ -34,6 +36,7 @@ import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiFile;
 import com.intellij.psi.search.GlobalSearchScope;
 import com.intellij.psi.util.PsiTreeUtil;
+import com.intellij.testFramework.IdeaTestUtil;
 import com.intellij.testFramework.IndexingTestUtil;
 import com.intellij.testFramework.JavaPsiTestCase;
 import com.intellij.testFramework.PsiTestUtil;
@@ -45,6 +48,20 @@ import java.io.IOException;
 
 public abstract class GwtTestCase extends JavaPsiTestCase {
   @NonNls private static final String MOCK_GWT_USER_JAR_NAME = "gwt-user.jar";
+
+  /**
+   * The platform's mock JDKs live under {@code <idea.home>/java/mockJDK-*}, which exists only in an intellij-community
+   * checkout, not in the IDE distribution this standalone build tests against: there they have no class roots and no JRE
+   * class resolves. Use the real JDK running the tests instead.
+   */
+  public static @NotNull Sdk createTestJdk() {
+    return JavaSdk.getInstance().createJdk("TEST_JDK", IdeaTestUtil.requireRealJdkHome(), false);
+  }
+
+  @Override
+  protected Sdk getTestProjectJdk() {
+    return createTestJdk();
+  }
 
   @NotNull
   protected <T extends PsiElement> T findElementByString(final VirtualFile file, final String s, final Class<T> aClass) {
