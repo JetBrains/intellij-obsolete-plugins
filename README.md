@@ -57,3 +57,4 @@ This repository includes the following plugins:
   * [AI Agents Debugger](aidebugger/) – Tracing, debugging, and visualization tool for AI agent workflows including LangGraph, LangChain, and Koog (compatible with IntelliJ IDEA / PyCharm).
   * [dbt Support](dbt/) – Support for dbt (data build tool) projects, Jinja SQL templates, run/test/compile configurations, and model lineage (compatible with IntelliJ IDEA Ultimate / PyCharm Professional / DataGrip).
   * [Cordova](phoneGap/) – Cordova, PhoneGap, and Ionic support: project wizard, run configuration, event completion, and plugin manager.
+  * [CFML](cfml/) – ColdFusion Markup Language (CFML) support: coding assistance, navigation, search, and a run/debug configuration for the ColdFusion server (compatible with IntelliJ IDEA).
