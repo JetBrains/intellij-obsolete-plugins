@@ -18,8 +18,7 @@ To configure path mappings, open the <b>Settings / Preferences</b> dialog and se
   <depends>com.intellij.modules.platform</depends>
   <depends>com.intellij.java</depends>
   <depends>com.intellij.platform.testRunner</depends>
-  <depends>com.intellij.modules.ultimate</depends>
-  <depends>com.intellij.modules.idea.ultimate</depends>
+  <depends>com.intellij.modules.idea</depends>
   <incompatible-with>com.intellij.jetbrains.client</incompatible-with>
 
   <extensions defaultExtensionNs="com.intellij">
