@@ -8,10 +8,10 @@ plugins {
 }
 
 group = "com.intellij.lang.puppet"
-version = "261.0.0"
+version = "263.0.0"
 
 kotlin {
-  jvmToolchain(21)
+  jvmToolchain(25)
 }
 
 repositories {
@@ -26,7 +26,7 @@ repositories {
 // since 2025.3, so it is built against IntelliJ IDEA Ultimate.
 dependencies {
   intellijPlatform {
-    create(IntelliJPlatformType.IntellijIdeaUltimate, "2026.1.4")
+    create(IntelliJPlatformType.IntellijIdeaUltimate, "2026.3.1")
     bundledModule("intellij.regexp")
     bundledPlugin("com.intellij.modules.json")
     bundledPlugin("org.jetbrains.plugins.yaml")
@@ -45,7 +45,7 @@ java.sourceSets["main"].resources {
 intellijPlatform {
   pluginConfiguration {
     ideaVersion {
-      sinceBuild = "261"
+      sinceBuild = "263"
     }
 
     changeNotes = ""
@@ -55,8 +55,8 @@ intellijPlatform {
 tasks {
   // Set the JVM compatibility versions
   withType<JavaCompile> {
-    sourceCompatibility = "21"
-    targetCompatibility = "21"
+    sourceCompatibility = "25"
+    targetCompatibility = "25"
   }
 
   // The Puppet built-in stubs (builtin.pp, stub_functions.rb, ...) are loaded at runtime from
