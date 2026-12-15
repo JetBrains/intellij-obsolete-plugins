@@ -242,7 +242,7 @@ public final class GuiceInjectionsClassAnnotator extends GuiceLineMarkerProvider
     // The lazy values keep the entries (smart pointers) and the sort context, not the anchor element.
     GuiceEntryTargetRenderer.SortContext sortContext = GuiceEntryTargetRenderer.SortContext.of(anchor);
     builder
-        .setTargets(lazyTargets(() -> GuiceEntryTargetRenderer.sortTargets(counterparts, sortContext).targets()))
+        .setTargets(lazyTargets(() -> GuiceEntryTargetRenderer.sortTargets(counterparts, sortContext).entries()))
         .setEmptyPopupText(GuiceBundle.message("gutter.no.targets"))
         .setTargetRenderer(() -> new GuiceEntryTargetRenderer(counterparts));
     result.add(builder.createGuiceLineMarkerInfo(anchor));

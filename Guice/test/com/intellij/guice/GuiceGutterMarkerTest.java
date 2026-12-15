@@ -1,6 +1,7 @@
 package com.intellij.guice;
 
 import com.intellij.codeInsight.daemon.RelatedItemLineMarkerInfo;
+import com.intellij.codeInsight.navigation.NavigationGutterIconRenderer;
 import com.intellij.guice.model.GuiceEntry;
 import com.intellij.guice.model.renderers.GuiceEntryTargetRenderer;
 import com.intellij.ide.plugins.DynamicPlugins;
@@ -8,9 +9,11 @@ import com.intellij.ide.plugins.IdeaPluginDescriptor;
 import com.intellij.ide.plugins.PluginMainDescriptor;
 import com.intellij.ide.plugins.PluginManagerCore;
 import com.intellij.navigation.GotoRelatedItem;
+import com.intellij.openapi.application.WriteAction;
 import com.intellij.openapi.extensions.PluginId;
 import com.intellij.psi.PsiElement;
 import com.intellij.psi.PsiFile;
+import com.intellij.psi.impl.source.PsiFileImpl;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -208,6 +211,70 @@ public class GuiceGutterMarkerTest extends GuiceTestBase {
     for (RelatedItemLineMarkerInfo<?> marker : classMarkers) {
       assertThat(marker.getClass().getName()).startsWith("com.intellij.guice.");
     }
+  }
+
+  private RelatedItemLineMarkerInfo<?> injectionPointMarkerWithOneBinding(PsiFile[] moduleFile) {
+    moduleFile[0] = myFixture.addFileToProject("MyModule.java", """
+      import com.google.inject.AbstractModule;
+      public class MyModule extends AbstractModule {
+        @Override
+        protected void configure() {
+          bind(MyService.class).to(MyServiceImpl.class);
+        }
+      }
+      """);
+    myFixture.configureByText("Client.java", """
+      import com.google.inject.Inject;
+      public class Client {
+        @Inject
+        MyService service;
+      }
+      """);
+    var markers = guiceMarkers(TO_BINDINGS_TOOLTIP);
+    assertThat(markers).hasSize(1);
+    return markers.getFirst();
+  }
+
+  /** Drops the PSI of the file, as a reload of its content does. The elements that existed before are invalid then. */
+  private static void reparse(PsiFile file) {
+    WriteAction.run(() -> ((PsiFileImpl)file).onContentReload());
+  }
+
+  /**
+   * A gutter icon lives until the next highlighting pass of its file, and the platform builder keeps what the
+   * lazy target list returned. That must be the entries, which hold smart pointers, and not the PSI of the
+   * targets: the PSI is invalid after a reparse of the target file. Here a click resolves the targets, the
+   * target file is reparsed, and the related items of the same marker are computed after that.
+   */
+  public void testRelatedItemsOfAClickedIconSurviveAReparseOfTheTargetFile() {
+    PsiFile[] module = new PsiFile[1];
+    RelatedItemLineMarkerInfo<?> marker = injectionPointMarkerWithOneBinding(module);
+    var renderer = (NavigationGutterIconRenderer)marker.getNavigationHandler();
+    List<PsiElement> shown = renderer.getTargetElements();
+    assertThat(shown).hasSize(1);
+
+    reparse(module[0]);
+    assertThat(shown.getFirst().isValid()).isFalse();
+
+    assertThat(relatedItemTexts(marker)).containsExactly("bind(MyService.class).to(MyServiceImpl.class)");
+    List<PsiElement> again = renderer.getTargetElements();
+    assertThat(again).hasSize(1);
+    assertThat(again.getFirst().isValid()).isTrue();
+  }
+
+  /**
+   * The opposite order: the related items first, then the reparse, then the first click.
+   */
+  public void testClickFindsTheTargetAfterTheRelatedItemsAndAReparseOfTheTargetFile() {
+    PsiFile[] module = new PsiFile[1];
+    RelatedItemLineMarkerInfo<?> marker = injectionPointMarkerWithOneBinding(module);
+    assertThat(relatedItemTexts(marker)).containsExactly("bind(MyService.class).to(MyServiceImpl.class)");
+
+    reparse(module[0]);
+
+    List<PsiElement> targets = ((NavigationGutterIconRenderer)marker.getNavigationHandler()).getTargetElements();
+    assertThat(targets).hasSize(1);
+    assertThat(targets.getFirst().isValid()).isTrue();
   }
 
   public void testPluginCanBeUnloadedWithoutRestart() {

@@ -12,6 +12,7 @@ import com.intellij.openapi.util.NotNullFactory;
 import com.intellij.openapi.util.TextRange;
 import com.intellij.psi.PsiElement;
 import com.intellij.util.ConstantFunction;
+import com.intellij.util.containers.ContainerUtil;
 import com.intellij.util.Function;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -30,11 +31,27 @@ import java.util.List;
  * of its {@link com.intellij.codeInsight.daemon.LineMarkerInfo} class. A plain {@link RelatedItemLineMarkerInfo}
  * is a platform class: such a marker stays in the gutter until the next highlighting pass, and its renderer
  * keeps the plugin's target-renderer lambda, and with it the plugin class loader, alive.
+ *
+ * <p>The targets of the builder are {@link GuiceEntry} objects, not PSI elements. The builder and the marker
+ * keep the collection of the lazy target list from its first use until the next pass replaces the marker.
+ * An entry holds smart pointers only, and the converters below restore the element when the platform asks
+ * for it. With PSI elements as targets, the marker would pin them, and they are invalid after a reparse
+ * of the target file.
  */
-final class GuiceGutterIconBuilder extends NavigationGutterIconBuilder<PsiElement> {
+final class GuiceGutterIconBuilder extends NavigationGutterIconBuilder<GuiceEntry> {
 
   GuiceGutterIconBuilder(@NotNull Icon icon) {
-    super(icon, DEFAULT_PSI_CONVERTOR, element -> List.of(new GotoRelatedItem(element, GuiceBundle.GUICE)));
+    super(icon, GuiceGutterIconBuilder::targetOf, GuiceGutterIconBuilder::relatedItemsOf);
+  }
+
+  /** An entry whose target is gone gives no element: the platform rejects a {@code null} element. */
+  private static @NotNull Collection<PsiElement> targetOf(@NotNull GuiceEntry entry) {
+    return ContainerUtil.createMaybeSingletonList(entry.getNavigationTarget());
+  }
+
+  private static @NotNull Collection<GotoRelatedItem> relatedItemsOf(@NotNull GuiceEntry entry) {
+    PsiElement target = entry.getNavigationTarget();
+    return target == null ? List.of() : List.of(new GotoRelatedItem(target, GuiceBundle.GUICE));
   }
 
   /**

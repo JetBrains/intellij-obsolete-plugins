@@ -119,9 +119,12 @@ abstract class GuiceLineMarkerProviderBase extends RelatedItemLineMarkerProvider
   /**
    * Wraps the computation of the targets of a gutter icon. It runs when the user clicks the icon or uses
    * Navigate | Related Symbol, not in the pass, so it must not capture PSI. That can be in dumb mode.
+   *
+   * <p>The targets are entries, not PSI elements: the returned collection stays in the marker until the next
+   * pass replaces the marker, see {@link GuiceGutterIconBuilder}.
    */
-  static @NotNull NotNullLazyValue<Collection<? extends PsiElement>> lazyTargets(
-    @NotNull Supplier<? extends Collection<? extends PsiElement>> targets) {
+  static @NotNull NotNullLazyValue<Collection<? extends GuiceEntry>> lazyTargets(
+    @NotNull Supplier<? extends Collection<? extends GuiceEntry>> targets) {
     return NotNullLazyValue.volatileLazy(() -> {
       try {
         return targets.get();

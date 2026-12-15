@@ -89,7 +89,7 @@ public final class GuiceBindingClassAnnotator extends GuiceLineMarkerProviderBas
         UClass currentClass = classElement != null ? UastContextKt.toUElement(classElement, UClass.class) : null;
         if (currentClass == null) return List.of();
         List<GuiceEntry> navigable = withoutSelfReferences(entries, currentClass.getJavaPsi());
-        return GuiceEntryTargetRenderer.sortTargets(navigable, sortContext).targets();
+        return GuiceEntryTargetRenderer.sortTargets(navigable, sortContext).entries();
       }));
 
     result.add(builder.createGuiceLineMarkerInfo(psiElement));
