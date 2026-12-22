@@ -5,6 +5,8 @@ import com.intellij.gwt.GwtTestCase;
 import com.intellij.gwt.inspections.eventListeners.GwtDeprecatedEventListenersInspection;
 import com.intellij.gwt.sdk.impl.GwtVersionImpl;
 import com.intellij.openapi.application.WriteAction;
+import com.intellij.pom.java.LanguageLevel;
+import com.intellij.testFramework.IdeaTestUtil;
 import com.intellij.testFramework.builders.JavaModuleFixtureBuilder;
 import com.intellij.testFramework.fixtures.JavaCodeInsightFixtureTestCase;
 import com.intellij.util.containers.ContainerUtil;
@@ -61,7 +63,9 @@ public class GwtDeprecatedListenersQuickFixTest extends JavaCodeInsightFixtureTe
 
   @Override
   protected void tuneFixture(JavaModuleFixtureBuilder moduleBuilder) {
-    moduleBuilder.setMockJdkLevel(JavaModuleFixtureBuilder.MockJdkLevel.jdk15);
+    // mock JDKs are not shipped with the IDE distribution (see GwtTestCase.createTestJdk)
+    moduleBuilder.addJdk(IdeaTestUtil.requireRealJdkHome());
+    moduleBuilder.setLanguageLevel(LanguageLevel.JDK_1_5);
   }
 
   @Override

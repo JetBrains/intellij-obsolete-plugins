@@ -39,7 +39,7 @@ public abstract class GwtInspectionsTestCase extends JavaInspectionTestCase {
   }
 
   protected DefaultLightProjectDescriptor createDescriptor(final GwtVersionImpl version) {
-    return new DefaultLightProjectDescriptor() {
+    return new DefaultLightProjectDescriptor(GwtTestCase::createTestJdk) {
 
       @Override
       public void configureModule(@NotNull Module module, @NotNull ModifiableRootModel model, @NotNull ContentEntry contentEntry) {
