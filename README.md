@@ -58,3 +58,4 @@ This repository includes the following plugins:
   * [dbt Support](dbt/) – Support for dbt (data build tool) projects, Jinja SQL templates, run/test/compile configurations, and model lineage (compatible with IntelliJ IDEA Ultimate / PyCharm Professional / DataGrip).
   * [Cordova](phoneGap/) – Cordova, PhoneGap, and Ionic support: project wizard, run configuration, event completion, and plugin manager.
   * [CFML](cfml/) – ColdFusion Markup Language (CFML) support: coding assistance, navigation, search, and a run/debug configuration for the ColdFusion server (compatible with IntelliJ IDEA).
+  * [ToString Reader](tostring-reader/) – Parser and highlighter for the `toString()` output of Java objects, for example in the diffs of test assertions (compatible with IntelliJ IDEA).
