@@ -1,0 +1,13 @@
+<!-- The UML preview of JDL files. Loads only in IDEs with the Diagrams plugin. -->
+<idea-plugin>
+  <dependencies>
+    <module name="jhipster.backend"/>
+    <plugin id="com.intellij.diagram"/>
+  </dependencies>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <diagram.Provider implementation="com.intellij.jhipster.uml.JdlUmlProvider"/>
+    <fileEditorProvider id="split-provider[text-editor;jhipster-uml-editor]"
+                        implementation="com.intellij.jhipster.uml.JdlSplitEditorProvider"/>
+  </extensions>
+</idea-plugin>

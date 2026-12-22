@@ -1,0 +1,15 @@
+<!-- UI that runs in the frontend IDE. -->
+<idea-plugin>
+  <dependencies>
+    <module name="intellij.platform.frontend"/>
+    <!-- StructureAwareNavBarModelExtension is in this module of the Structure View plugin. -->
+    <module name="intellij.platform.structureView"/>
+    <!-- The plugin verifier resolves the classes of the module only through the plugin. -->
+    <plugin id="com.intellij.structureView"/>
+    <module name="jhipster.shared"/>
+  </dependencies>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <navbar implementation="com.intellij.jhipster.JdlNavbarExtension"/>
+  </extensions>
+</idea-plugin>

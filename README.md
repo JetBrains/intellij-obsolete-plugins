@@ -60,3 +60,4 @@ This repository includes the following plugins:
   * [CFML](cfml/) – ColdFusion Markup Language (CFML) support: coding assistance, navigation, search, and a run/debug configuration for the ColdFusion server (compatible with IntelliJ IDEA).
   * [ToString Reader](tostring-reader/) – Parser and highlighter for the `toString()` output of Java objects, for example in the diffs of test assertions (compatible with IntelliJ IDEA).
   * [Gauge](gauge/) – Support for Gauge specifications and concepts with steps in Java: highlighting, completion, navigation, refactoring, run/debug configurations, and project creation with Maven or Gradle (compatible with IntelliJ IDEA).
+  * [JHipster JDL](jhipster/) – Editor support for the JHipster Domain Language (JDL): highlighting, completion, inspections, navigation, structure view, UML preview, and a run configuration for the JHipster generator (compatible with IntelliJ IDEA).

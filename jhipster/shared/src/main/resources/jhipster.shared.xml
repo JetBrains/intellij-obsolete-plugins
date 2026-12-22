@@ -1,0 +1,32 @@
+<!-- The JDL language: file type, lexer, parser, PSI, highlighting and formatting. Loads in the frontend and the backend. -->
+<idea-plugin>
+  <extensionPoints>
+    <extensionPoint qualifiedName="com.intellij.jhipster.fieldTypeReferenceProvider"
+                    interface="com.intellij.jhipster.psi.JdlFieldTypeReferenceProvider"
+                    dynamic="true"/>
+  </extensionPoints>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <fileType name="JHipster JDL" language="JDL" fieldName="INSTANCE" implementationClass="com.intellij.jhipster.JdlFileType"
+              extensions="jdl;jh"/>
+    <lang.parserDefinition language="JDL" implementationClass="com.intellij.jhipster.psi.JdlParserDefinition"/>
+
+    <lang.braceMatcher language="JDL" implementationClass="com.intellij.jhipster.JdlPairedBraceMatcher"/>
+    <lang.quoteHandler language="JDL" implementationClass="com.intellij.jhipster.JdlQuoteHandler"/>
+    <lang.syntaxHighlighterFactory language="JDL" implementationClass="com.intellij.jhipster.JdlSyntaxHighlighterFactory"/>
+    <lang.commenter language="JDL" implementationClass="com.intellij.jhipster.JdlCommenter"/>
+    <lang.foldingBuilder language="JDL" implementationClass="com.intellij.jhipster.JdlFoldingBuilder"/>
+
+    <lang.elementManipulator forClass="com.intellij.jhipster.psi.JdlId" implementationClass="com.intellij.jhipster.psi.JdlIdManipulator"/>
+    <lang.elementManipulator forClass="com.intellij.jhipster.psi.JdlFieldType"
+                             implementationClass="com.intellij.jhipster.psi.JdlFieldTypeManipulator"/>
+
+    <lang.formatter language="JDL" implementationClass="com.intellij.jhipster.JdlFormattingModelBuilder"/>
+    <codeStyleSettingsProvider implementation="com.intellij.jhipster.JdlCodeStyleSettingsProvider"/>
+    <langCodeStyleSettingsProvider implementation="com.intellij.jhipster.JdlLanguageCodeStyleSettingsProvider"/>
+
+    <colorSettingsPage implementation="com.intellij.jhipster.JdlColorSettingsPage"/>
+
+    <internalFileTemplate name="JHipster JDL File"/>
+  </extensions>
+</idea-plugin>
