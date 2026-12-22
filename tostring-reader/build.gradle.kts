@@ -11,8 +11,6 @@ kotlin {
     jvmToolchain(25)
 }
 
-version = "271.0.0"
-
 sourceSets {
     main {
         // The lexer and the parser that JFlex and Grammar-Kit generated from src/main/grammar.

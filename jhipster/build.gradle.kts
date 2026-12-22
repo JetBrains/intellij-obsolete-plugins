@@ -9,8 +9,6 @@ plugins {
     id("org.jetbrains.intellij.platform")
 }
 
-version = "271.0.0"
-
 allprojects {
     apply(plugin = "org.jetbrains.kotlin.jvm")
 

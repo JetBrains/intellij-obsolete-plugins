@@ -12,8 +12,6 @@ kotlin {
     jvmToolchain(25)
 }
 
-version = "271.0.0"
-
 sourceSets {
     main {
         // The lexers, the parsers, the PSI and the icon class generated from src/main/grammar and the icons.

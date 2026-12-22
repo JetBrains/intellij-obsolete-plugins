@@ -10,7 +10,7 @@ The source code came from `contrib/CFML` of the IntelliJ IDEA Ultimate repositor
 - The build compiles against IntelliJ IDEA 2026.3.1 (build 263.8311.190).
 - The plugin supports builds 263 and later. It has no upper limit.
 - The plugin ID is `CFML Support`, the same ID as the bundled plugin. Installed copies thus get updates from JetBrains Marketplace.
-- IntelliJ IDEA 2026.3 still bundles CFML as version `263.8311.190`. The IDE keeps the bundled copy when the bundled version is newer. Thus the plugin version must stay above the bundled version. The current version is `2026.3.1`.
+- IntelliJ IDEA 2026.3 still bundles CFML as version `263.8311.190`. The IDE keeps the bundled copy when the bundled version is newer. Thus the plugin version must stay above the bundled version. The current version is `271.0.0`. It is set in `gradle.properties`, which the release workflow also reads.
 - The build needs JDK 25. Gradle gets it through the toolchain resolver.
 
 ## Build

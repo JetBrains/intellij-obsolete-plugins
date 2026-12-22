@@ -12,7 +12,7 @@ The source code came from `contrib/tostring-reader` of the IntelliJ IDEA Ultimat
 - The build compiles against IntelliJ IDEA 2026.3.1 (build 263.8311.190).
 - The plugin supports builds 263 and later. It has no upper limit.
 - The plugin ID is `org.strangeway.tsr`, the same ID as the plugin on JetBrains Marketplace. Installed copies thus get updates from JetBrains Marketplace.
-- The monorepo published the plugin with the IDE build number as its version. Thus the plugin version must stay above `263.*`. The current version is `2026.3.1`.
+- The monorepo published the plugin with the IDE build number as its version. Thus the plugin version must stay above `263.*`. The current version is `271.0.0`. It is set in `gradle.properties`, which the release workflow also reads.
 - The build needs JDK 25. Gradle gets it through the toolchain resolver.
 
 ## Build
